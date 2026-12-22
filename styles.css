@@ -48,7 +48,7 @@ a { color: inherit; }
   background: var(--noche);
   transition: background-color .4s, color .4s;
 }
-.barra.clara { background: var(--cian); color: var(--noche); }
+.barra.clara { background: var(--blanco); color: var(--noche); }
 .barra a { display: flex; align-items: center; min-height: 44px; text-decoration: none; }
 .marca { font-family: "Funnel Display", system-ui, sans-serif; font-size: 20px; letter-spacing: -0.02em; }
 nav { display: flex; align-items: center; gap: clamp(14px, 2.6vw, 40px); font-size: 16px; }
@@ -97,13 +97,14 @@ nav button[aria-pressed="true"] i:last-child { width: 0; }
 .archivos a:hover { background-size: 100% 100%; }
 .archivos small { font-size: 15px; font-weight: 400; overflow-wrap: anywhere; }
 
-/* Contacto: el cuadrito del logo crece hasta llenar la pantalla */
+/* Contacto: un cuadro blanco crece hasta llenar la pantalla */
 .contacto { color: var(--noche); }
 .campo {
+  position: relative;
   display: grid; align-content: space-between; gap: 48px;
   min-height: 100vh; min-height: 100svh;
   padding: calc(68px + 5vh) var(--margen) 4vh;
-  background: var(--cian);
+  background: var(--blanco);
   clip-path: inset(var(--y, 0px) var(--x, 0px));
 }
 .campo > * { opacity: var(--ver, 1); }
@@ -115,6 +116,7 @@ nav button[aria-pressed="true"] i:last-child { width: 0; }
   background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
   transition: background-size .6s var(--suave);
 }
+.pato { position: absolute; left: 0; top: 0; image-rendering: pixelated; pointer-events: none; }
 .campo a:hover b { background-size: 0 1px; background-position: 100% 100%; }
 
 @media (max-width: 820px), (max-aspect-ratio: 1/1) {
