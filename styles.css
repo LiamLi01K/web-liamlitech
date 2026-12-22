@@ -84,7 +84,11 @@ nav button[aria-pressed="true"] i:last-child { width: 0; }
 /* Aplicaciones publicadas */
 .apps { padding: 0 var(--margen) 16vh; }
 .app { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 4vw; padding: 40px 0; border-top: 1px solid #39435a; }
-.app .icono { display: block; width: 96px; height: 96px; margin-bottom: 24px; }
+.app .cabecera { display: flex; align-items: center; gap: 20px; }
+.app .cabecera:not(:empty) { margin-bottom: 24px; }
+.app .icono { display: block; width: 96px; height: 96px; }
+.app .contador { color: #b4bccb; }
+.app .contador b { display: block; font-size: 30px; font-weight: 600; line-height: 1.1; color: var(--blanco); }
 .app h3 { font-size: clamp(30px, 3.4vw, 56px); overflow-wrap: anywhere; }
 .app .datos { margin-top: 12px; color: #b4bccb; }
 .app .texto-app { margin-top: 16px; max-width: 56ch; white-space: pre-line; overflow-wrap: anywhere; }

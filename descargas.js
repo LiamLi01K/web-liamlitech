@@ -49,10 +49,16 @@
     return img;
   };
 
+  // Descargas reales que cuenta GitHub, sumando todos los archivos de la versión.
+  const contador = (version) => {
+    const total = version.assets.reduce((suma, dato) => suma + dato.download_count, 0);
+    return total ? [crear("p", "contador", crear("b", "", total.toLocaleString("es")), total === 1 ? " descarga" : " descargas")] : [];
+  };
+
   const app = (version) => {
     const fecha = new Date(version.published_at).toLocaleDateString("es", { day: "numeric", month: "long", year: "numeric" });
     const datos = [version.tag_name, fecha, version.prerelease && "versión de prueba"].filter(Boolean).join(", ");
-    const info = crear("div", "", icono(version), crear("h3", "", version.name || version.tag_name), crear("p", "datos", datos));
+    const info = crear("div", "", crear("div", "cabecera", icono(version), ...contador(version)), crear("h3", "", version.name || version.tag_name), crear("p", "datos", datos));
     if (version.body) info.append(crear("p", "texto-app", version.body.trim()));
     const archivos = [...version.assets].sort((a, b) => bits(b) - bits(a));
     return crear("article", "app", info, crear("div", "archivos", ...archivos.map(archivo)));
