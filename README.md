@@ -9,7 +9,7 @@ La sección se llena sola con las versiones publicadas en GitHub. No hay que toc
 1. Entra a [Releases → Draft a new release](https://github.com/LiamLi01K/web-liamlitech/releases/new).
 2. En **Choose a tag** escribe una etiqueta nueva y única, por ejemplo `mi-app-1.0`, y créala.
 3. En **Release title** pon el nombre de la app, y en la descripción cuenta qué hace (se muestra como texto simple).
-4. Arrastra el archivo (`.apk`, `.exe`, `.zip`…) a la zona de archivos. Cada uno debe pesar menos de 2 GB.
+4. Arrastra el archivo (`.apk`, `.exe`, `.zip`…) a la zona de archivos. Cada uno debe pesar menos de 2 GB. Si el nombre incluye `64bits` o `32bits`, el botón lo indica y el de 64 sale primero.
 5. Pulsa **Publish release**. Al recargar la página, la app aparece con su botón de descarga.
 
 Para quitar una app, borra su release. Las versiones sin archivos no se muestran.

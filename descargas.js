@@ -28,10 +28,13 @@
     return `${valor.toLocaleString("es", { maximumFractionDigits: unidad === "KB" ? 0 : 1 })} ${unidad}`;
   };
 
+  // "App_64bits.apk" → 64. Sin variante en el nombre, 0.
+  const bits = (dato) => Number(dato.name.match(/(?:^|\D)(32|64)[ ._-]?bits?/i)?.[1] ?? 0);
+
   const archivo = (dato) => {
     const extension = dato.name.split(".").pop().toLowerCase();
-    const sistema = SISTEMAS[extension];
-    const a = enlace(sistema ? `Descargar (${sistema})` : "Descargar", dato.browser_download_url);
+    const detalle = [SISTEMAS[extension], bits(dato) && `${bits(dato)} bits`].filter(Boolean).join(", ");
+    const a = enlace(detalle ? `Descargar (${detalle})` : "Descargar", dato.browser_download_url);
     a.append(crear("small", "", `${dato.name}, ${peso(dato.size)}`));
     return a;
   };
@@ -41,7 +44,8 @@
     const datos = [version.tag_name, fecha, version.prerelease && "versión de prueba"].filter(Boolean).join(", ");
     const info = crear("div", "", crear("h3", "", version.name || version.tag_name), crear("p", "datos", datos));
     if (version.body) info.append(crear("p", "texto-app", version.body.trim()));
-    return crear("article", "app", info, crear("div", "archivos", ...version.assets.map(archivo)));
+    const archivos = [...version.assets].sort((a, b) => bits(b) - bits(a));
+    return crear("article", "app", info, crear("div", "archivos", ...archivos.map(archivo)));
   };
 
   const cargar = async () => {
