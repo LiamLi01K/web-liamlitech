@@ -106,6 +106,16 @@
     return a.map((q, i) => mezclarPieza(q, b[i], suave(limitar((f - 1 - i * 0.07) / 1.05))));
   };
 
+  // Modelado 3D: el logo gana volumen y gira (el volumen se dibuja en dibujarVolumen).
+  const ESCENA_3D = 4;
+  const modelado = (t) => [
+    LOGO[0], caja(792, 1328, 1272, 1472),
+    LOGO[2], caja(1032, 1488, 1512, 1632),
+    p(LOGO[4][0], LOGO[4][1] + 0.025 * sin(t * 1.7), LOGO[4][2], LOGO[4][3]),
+  ];
+  const FONDO_PIEZA = [0.15, 0.15, 0.15, 0.15, 0.1];
+  const PLANO_PIEZA = [-0.085, -0.085, 0.085, 0.085, 0.085];
+
   // Descargas: una flecha suelta el cuadrito en su bandeja.
   const descarga = (t) => {
     const f = (t % 2.6) / 2.6;
@@ -120,7 +130,7 @@
     ];
   };
 
-  const escenas = [logo, juego, fondo, diseno, descarga];
+  const escenas = [logo, juego, fondo, diseno, modelado, descarga];
 
   let ancho = 0, alto = 0;
   let tiempo = 0, anterior = 0;
@@ -171,6 +181,77 @@
     ctx.restore();
   };
 
+  // Contorno de una pieza, en el sentido de las agujas del reloj.
+  const contorno = ([x, y, w, h, giro, r]) => {
+    const radio = (min(w, h) / 2) * limitar(r);
+    const pasos = radio > 0.001 ? 10 : 0;
+    const c = cos(giro), s = sin(giro), puntos = [];
+    [[1, 1], [-1, 1], [-1, -1], [1, -1]].forEach(([sx, sy], esquina) => {
+      for (let i = 0; i <= pasos; i++) {
+        const a = pasos ? (esquina + i / pasos) * (PI / 2) : 0;
+        const px = sx * (w / 2 - radio) + radio * cos(a), py = sy * (h / 2 - radio) + radio * sin(a);
+        puntos.push([x + px * c - py * s, y + px * s + py * c]);
+      }
+    });
+    return puntos;
+  };
+
+  const RGB = COLORES.map((color) => [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16)));
+  const SOMBRA = [11, 32, 58];
+  const LUZ = [-0.35, -0.5, 0.79];
+
+  // Convierte las piezas en bloques, los gira y pinta sus caras de atrás hacia adelante.
+  // Con fuerza 0 el resultado es igual al dibujo plano.
+  const dibujarVolumen = (piezas, fuerza, t) => {
+    const ay = fuerza * (0.95 * sin(t * 0.6) + raton.sx * 0.35);
+    const ax = fuerza * (0.42 + 0.16 * sin(t * 0.43) - raton.sy * 0.25);
+    const cy = cos(ay), sy = sin(ay), cx = cos(ax), sx = sin(ax);
+    const girar = ([x, y, z]) => {
+      const x1 = x * cy + z * sy, z1 = z * cy - x * sy;
+      return [x1, y * cx + z1 * sx, z1 * cx - y * sx];
+    };
+    const vista = [-cx * sy, -sx, cx * cy];
+
+    const bloques = piezas.map((q, i) => {
+      const puntos = contorno(q);
+      const z0 = (PLANO_PIEZA[i] - FONDO_PIEZA[i] / 2) * fuerza, z1 = (PLANO_PIEZA[i] + FONDO_PIEZA[i] / 2) * fuerza;
+      const xs = puntos.map((v) => v[0]), ys = puntos.map((v) => v[1]);
+      return { i, puntos, z0, z1, desde: [min(...xs), min(...ys), z0], hasta: [max(...xs), max(...ys), z1] };
+    });
+    // a tapa a b si algún eje los separa y a queda del lado de quien mira.
+    const tapa = (a, b) => [0, 1, 2].some((e) =>
+      (a.desde[e] >= b.hasta[e] - 1e-6 && vista[e] > 1e-4) || (a.hasta[e] <= b.desde[e] + 1e-6 && vista[e] < -1e-4));
+    const pendientes = [...bloques], orden = [];
+    while (pendientes.length) {
+      const n = pendientes.findIndex((a) => !pendientes.some((b) => b !== a && tapa(a, b) && !tapa(b, a)));
+      orden.push(...pendientes.splice(max(0, n), 1));
+    }
+
+    ctx.lineWidth = 0.003;
+    ctx.lineJoin = "round";
+    for (const { i, puntos, z0, z1 } of orden) {
+      const cara = (vertices, normal) => {
+        const n = girar(normal);
+        if (n[2] <= 0) return;
+        const luz = min(1, 0.3 + (0.7 * max(0, n[0] * LUZ[0] + n[1] * LUZ[1] + n[2] * LUZ[2])) / LUZ[2]);
+        const color = `rgb(${RGB[i].map((v, k) => Math.round(mezcla(SOMBRA[k], v, luz))).join()})`;
+        ctx.fillStyle = ctx.strokeStyle = color;
+        ctx.beginPath();
+        vertices.forEach((v) => ctx.lineTo(...girar(v).slice(0, 2)));
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      };
+      puntos.forEach(([x, y], k) => {
+        const [u, v] = puntos[(k + 1) % puntos.length];
+        const largo = Math.hypot(u - x, v - y);
+        if (largo > 1e-6) cara([[x, y, z0], [u, v, z0], [u, v, z1], [x, y, z1]], [(v - y) / largo, (x - u) / largo, 0]);
+      });
+      cara(puntos.map(([x, y]) => [x, y, z1]), [0, 0, 1]);
+      cara(puntos.map(([x, y]) => [x, y, z0]), [0, 0, -1]);
+    }
+  };
+
   const dibujar = () => {
     const k = min(escenas.length - 2, max(0, floor(avance)));
     const f = avance - k;
@@ -189,6 +270,12 @@
       q[0] += raton.sx * cerca;
       q[1] += raton.sy * cerca;
     });
+    const volumen = suave(limitar((1 - abs(avance - ESCENA_3D)) * 1.25));
+    if (volumen > 0) {
+      dibujarVolumen(piezas, volumen, tiempo);
+      ctx.restore();
+      return;
+    }
     dibujarPieza(piezas[4], COLORES[4]);
     const olas = suave(limitar(1 - abs(avance - 2) * 1.7));
     if (olas > 0) dibujarOlas(piezas, olas, tiempo);
