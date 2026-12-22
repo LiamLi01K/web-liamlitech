@@ -13,150 +13,77 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <a class="saltar" href="#servicios">Saltar al contenido</a>
 
-  <header class="barra">
-    <a class="marca" href="#inicio" aria-label="LiamLiTech, inicio">
-      <svg viewBox="648 528 864 1104" aria-hidden="true"><use href="#monograma"/></svg>
-      <span>LiamLiTech</span>
-    </a>
+  <header class="barra" id="barra">
+    <a class="marca" href="#inicio">LiamLiTech</a>
     <nav aria-label="Principal">
       <a href="#servicios">Servicios</a>
       <a href="#descargas">Descargas</a>
       <a href="#contacto">Contacto</a>
+      <button id="pausa" type="button" aria-label="Pausar animación" aria-pressed="false"><i></i><i></i></button>
     </nav>
   </header>
 
-  <main id="contenido">
-    <!-- INICIO -->
-    <section class="inicio" id="inicio">
-      <canvas id="fondo" aria-hidden="true"></canvas>
-      <div class="presentacion">
-        <h1>LiamLiTech</h1>
-        <p>Desarrollo de apps y videojuegos, fondos de pantalla animados y diseño gráfico.</p>
-        <div class="botones">
-          <a class="boton" href="#descargas">Ver descargas</a>
-          <a class="boton linea" href="#servicios">Conocer los servicios</a>
+  <main>
+    <!-- Las cinco piezas del logo se transforman en cada panel (ver piezas.js) -->
+    <div class="historia" id="historia">
+      <div class="escenario"><canvas id="piezas" role="img" aria-label="El logo de LiamLiTech, cuyas piezas se transforman en cada sección"></canvas></div>
+
+      <section class="panel portada" id="inicio">
+        <div class="texto">
+          <h1>LiamLiTech</h1>
+          <p>Apps, videojuegos, fondos animados y diseño gráfico.</p>
         </div>
-      </div>
-      <svg class="logo" viewBox="648 528 864 1104" role="img" aria-label="Logo de LiamLiTech">
-        <g id="monograma">
-          <path fill="#fff" d="M648 528h144v800h480v144H648z"/>
-          <path fill="#22d3ee" d="M888 688h144v800h480v144H888zM1380 600h112v112h-112z"/>
-        </g>
-      </svg>
-      <button class="pausa" id="pausa" type="button">Pausar fondo</button>
-    </section>
+      </section>
 
-    <!-- SERVICIOS -->
-    <section class="servicios" id="servicios">
-      <h2>Servicios</h2>
-      <div class="lista">
-        <article class="principal">
-          <svg viewBox="0 0 800 460" role="img" aria-label="Un videojuego de plataformas en una consola y una app en un teléfono">
-            <path fill="#22d3ee" d="M0 0h800v460H0z"/>
-            <path fill="#0e9db5" d="M84 118h440l100 100v242H184z"/>
-            <!-- consola -->
-            <path fill="#0b0f1a" d="M44 88h490v262H44z"/>
-            <path fill="#1c2740" d="M124 108h330v222H124z"/>
-            <path fill="#24385c" d="M124 250h40v-30h40v-30h50v40h40v-60h60v50h40v-30h60v140H124z"/>
-            <path fill="#fff" d="M150 130h8v8h-8zM236 146h8v8h-8zM330 126h8v8h-8zM420 142h8v8h-8z"/>
-            <path fill="#22d3ee" d="M124 298h110v32H124zM274 298h180v32H274zM290 226h76v16h-76z"/>
-            <path fill="#0e9db5" d="M124 310h110v20H124zM274 310h180v20H274zM290 236h76v6h-76z"/>
-            <path fill="#ffd23f" d="M304 196h16v16h-16zM336 196h16v16h-16zM398 262h16v16h-16z"/>
-            <path fill="#fff" d="M186 250h32v24h-32zM182 274h40v12h-40zM186 286h12v12h-12zM208 286h12v12h-12z"/>
-            <path fill="#0b0f1a" d="M200 258h6v8h-6zM210 258h6v8h-6z"/>
-            <path fill="#fff" d="M76 184h16v16h16v16H92v16H76v-16H60v-16h16z"/>
-            <path fill="#22d3ee" d="M486 172h22v22h-22zM470 212h22v22h-22z"/>
-            <!-- teléfono -->
-            <path fill="#0e9db5" d="M756 96l44 44v320H650z"/>
-            <path fill="#0b0f1a" d="M572 64h184v396H572z"/>
-            <path fill="#fff" d="M584 84h160v376H584z"/>
-            <path fill="#0b0f1a" d="M600 104h76v14h-76z"/><path fill="#c5cedd" d="M600 128h112v8H600z"/>
-            <path fill="#1c2740" d="M600 152h128v92H600z"/>
-            <path fill="#22d3ee" d="M616 216h16v28h-16zM640 196h16v48h-16zM664 206h16v38h-16zM688 176h16v68h-16z"/>
-            <path fill="#22d3ee" d="M600 262h40v40h-40z"/><path fill="#ffd23f" d="M600 316h40v40h-40z"/><path fill="#1c2740" d="M600 370h40v40h-40z"/>
-            <path fill="#0b0f1a" d="M652 268h62v10h-62zM652 322h50v10h-50zM652 376h70v10h-70z"/>
-            <path fill="#c5cedd" d="M652 286h76v8h-76zM652 340h64v8h-64zM652 394h54v8h-54z"/>
-          </svg>
-          <div>
-            <h3>Desarrollo de apps y videojuegos</h3>
-            <p>Aplicaciones y juegos hechos a partir de tu idea, desde el primer boceto hasta la versión lista para descargar.</p>
-          </div>
-        </article>
+      <section class="panel" id="servicios">
+        <div class="texto">
+          <h2>Apps y videojuegos</h2>
+          <p>De tu idea a una versión lista para descargar.</p>
+        </div>
+      </section>
 
-        <article>
-          <svg viewBox="0 0 640 420" role="img" aria-label="Un monitor con un paisaje animado de fondo de pantalla">
-            <defs><clipPath id="pantalla"><path d="M96 66h448v252H96z"/></clipPath></defs>
-            <path fill="#0b0f1a" d="M0 0h640v420H0z"/>
-            <path fill="#26324b" d="M82 52h476v280H82zM284 332h72v44h-72zM220 376h200v16H220z"/>
-            <g clip-path="url(#pantalla)">
-              <path fill="#10203a" d="M96 66h448v252H96z"/>
-              <path fill="#fff" d="M400 100h44v44h-44z"/>
-              <path fill="#fff" d="M150 100h6v6h-6zM220 136h6v6h-6zM300 96h6v6h-6zM490 170h6v6h-6zM340 160h6v6h-6z"/>
-              <path class="capa lenta" fill="#14506b" d="M96 318V220h56v-28h56v-28h56v42h56v28h56v-42h56v28h56v0h56v0h56v-28h56v-28h56v42h56v28h56v-42h56v28h56v98z"/>
-              <path class="capa" fill="#22d3ee" d="M96 318v-42h56v-28h56v28h56v14h56v-28h56v-28h56v28h56v14h56v0h56v-28h56v28h56v14h56v-28h56v-28h56v28h56v56z"/>
-            </g>
-          </svg>
-          <div>
-            <h3>Fondos de pantalla animados</h3>
-            <p>Escenas en movimiento para darle vida a tu pantalla. El fondo del inicio de esta página es un ejemplo.</p>
-          </div>
-        </article>
+      <section class="panel" id="fondos">
+        <div class="texto">
+          <h2>Fondos animados</h2>
+          <p>Escenas en movimiento que le dan vida a tu pantalla.</p>
+        </div>
+      </section>
 
-        <article>
-          <svg viewBox="0 0 640 420" role="img" aria-label="El logo de LiamLiTech en construcción sobre una cuadrícula">
-            <path fill="#e4f8fc" d="M0 0h640v420H0z"/>
-            <path stroke="#a9e4ef" d="M40 0v420M80 0v420M120 0v420M160 0v420M200 0v420M240 0v420M280 0v420M320 0v420M360 0v420M400 0v420M440 0v420M480 0v420M520 0v420M560 0v420M600 0v420M0 50h640M0 90h640M0 130h640M0 170h640M0 210h640M0 250h640M0 290h640M0 330h640M0 370h640"/>
-            <svg x="195" y="50" width="250" height="320" viewBox="648 528 864 1104">
-              <path fill="#0b0f1a" d="M648 528h144v800h480v144H648z"/>
-              <path fill="#22d3ee" d="M888 688h144v800h480v144H888zM1380 600h112v112h-112z"/>
-            </svg>
-            <path fill="none" stroke="#0b0f1a" stroke-width="2" d="M264 96h181v274H264z"/>
-            <path fill="#fff" stroke="#0b0f1a" stroke-width="2" d="M258 90h12v12h-12zM439 90h12v12h-12zM258 364h12v12h-12zM439 364h12v12h-12zM348 90h12v12h-12zM348 364h12v12h-12z"/>
-            <path fill="#0b0f1a" stroke="#fff" stroke-width="3" d="M451 376l58 20-25 9-10 25z"/>
-          </svg>
-          <div>
-            <h3>Diseño gráfico</h3>
-            <p>Logos, imágenes y piezas visuales para tu marca, tu proyecto o tus redes.</p>
-          </div>
-        </article>
-      </div>
-    </section>
+      <section class="panel" id="diseno">
+        <div class="texto">
+          <h2>Diseño gráfico</h2>
+          <p>Logos e imágenes con una idea clara y nada de sobra.</p>
+        </div>
+      </section>
 
-    <!-- DESCARGAS: se llena solo con las versiones publicadas en GitHub (ver README) -->
-    <section class="descargas" id="descargas">
-      <div class="cabeza">
-        <h2>Descargas</h2>
-        <p>Mis aplicaciones y juegos, listos para instalar.</p>
-      </div>
-      <div id="lista-descargas" aria-live="polite">
-        <p class="aviso">Buscando descargas…</p>
-      </div>
-      <noscript><p><a href="https://github.com/LiamLi01K/web-liamlitech/releases">Ver las descargas en GitHub</a></p></noscript>
-    </section>
+      <!-- Se llena sola con las versiones publicadas en GitHub (ver README) -->
+      <section class="panel" id="descargas">
+        <div class="texto">
+          <h2>Descargas</h2>
+          <p id="estado-descargas" aria-live="polite">Buscando aplicaciones…</p>
+          <noscript><p><a href="https://github.com/LiamLi01K/web-liamlitech/releases">Ver las descargas en GitHub</a></p></noscript>
+        </div>
+      </section>
+    </div>
 
-    <!-- CONTACTO -->
+    <div class="apps" id="lista-descargas" hidden></div>
+
     <section class="contacto" id="contacto">
-      <div>
-        <h2>¿Tienes una idea?</h2>
-        <p>Escríbeme y cuéntame qué necesitas.</p>
+      <div class="campo">
+        <h2>Hablemos</h2>
+        <ul>
+          <li><a href="https://t.me/liamlitech"><span>Telegram</span> <b>@liamlitech</b></a></li>
+          <li><a href="https://www.instagram.com/liamlitech"><span>Instagram</span> <b>@liamlitech</b></a></li>
+          <li><a href="mailto:liamli01k@gmail.com"><span>Correo</span> <b>liamli01k@gmail.com</b></a></li>
+          <li><a href="https://github.com/LiamLi01K"><span>GitHub</span> <b>LiamLi01K</b></a></li>
+        </ul>
       </div>
-      <ul>
-        <li><a href="https://t.me/liamlitech"><span>Telegram</span> <b>@liamlitech</b></a></li>
-        <li><a href="https://www.instagram.com/liamlitech"><span>Instagram</span> <b>@liamlitech</b></a></li>
-        <li><a href="mailto:liamli01k@gmail.com"><span>Correo</span> <b>liamli01k@gmail.com</b></a></li>
-        <li><a href="https://github.com/LiamLi01K"><span>GitHub</span> <b>LiamLi01K</b></a></li>
-      </ul>
     </section>
   </main>
 
-  <footer>
-    <span>LiamLiTech</span>
-    <a href="#inicio">Volver arriba</a>
-  </footer>
-
-  <script src="fondo.js"></script>
+  <script src="piezas.js"></script>
   <script src="descargas.js"></script>
 </body>
 </html>

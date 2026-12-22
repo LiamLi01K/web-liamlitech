@@ -18,7 +18,7 @@ Para quitar una app, borra su release. Las versiones sin archivos no se muestran
 
 - **Textos y enlaces:** `index.html`
 - **Colores y tamaños:** `styles.css`
-- **Fondo animado del inicio:** `fondo.js`
+- **Animación:** `piezas.js`. Las cinco piezas del logo se transforman en cada sección; cada función de `escenas` describe una.
 - **Logo:** `logo.svg` y `favicon.svg`
 
 Para verla en tu computadora, abre `index.html` en el navegador.

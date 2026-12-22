@@ -3,6 +3,7 @@
   const REPO = "LiamLi01K/web-liamlitech";
   const PAGINA = `https://github.com/${REPO}/releases`;
   const lista = document.getElementById("lista-descargas");
+  const estado = document.getElementById("estado-descargas");
 
   const SISTEMAS = {
     apk: "Android", exe: "Windows", msi: "Windows", dmg: "Mac", pkg: "Mac",
@@ -16,8 +17,8 @@
     el.append(...hijos);
     return el;
   };
-  const enlace = (texto, url, clase = "boton") => {
-    const a = crear("a", clase, texto);
+  const enlace = (texto, url) => {
+    const a = crear("a", "", texto);
     a.href = url;
     return a;
   };
@@ -39,26 +40,23 @@
     const fecha = new Date(version.published_at).toLocaleDateString("es", { day: "numeric", month: "long", year: "numeric" });
     const datos = [version.tag_name, fecha, version.prerelease && "versión de prueba"].filter(Boolean).join(", ");
     const info = crear("div", "", crear("h3", "", version.name || version.tag_name), crear("p", "datos", datos));
-    if (version.body) info.append(crear("p", "texto", version.body.trim()));
+    if (version.body) info.append(crear("p", "texto-app", version.body.trim()));
     return crear("article", "app", info, crear("div", "archivos", ...version.assets.map(archivo)));
   };
-
-  const mensaje = (titulo, texto, boton) =>
-    crear("div", "vacio", crear("div", "", crear("h3", "", titulo), crear("p", "", texto)), enlace(boton, PAGINA));
 
   const cargar = async () => {
     try {
       const respuesta = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100`);
       if (!respuesta.ok) throw new Error(`GitHub respondió ${respuesta.status}`);
       const versiones = (await respuesta.json()).filter((v) => !v.draft && v.assets.length);
-      lista.replaceChildren(
-        ...(versiones.length
-          ? versiones.map(app)
-          : [mensaje("Muy pronto", "Todavía no hay aplicaciones publicadas. Cuando salga la primera, la podrás descargar desde aquí.", "Seguir en GitHub")])
-      );
+      lista.replaceChildren(...versiones.map(app));
+      lista.hidden = !versiones.length;
+      estado.textContent = versiones.length
+        ? "Mis aplicaciones y juegos, listos para instalar."
+        : "Muy pronto. Mi primera aplicación aparecerá aquí.";
     } catch (error) {
       console.error(error);
-      lista.replaceChildren(mensaje("No se pudo cargar la lista", "Puedes ver y descargar las aplicaciones directamente en GitHub.", "Abrir en GitHub"));
+      estado.replaceChildren("No se pudo cargar la lista. ", enlace("Ábrela en GitHub", PAGINA));
     }
   };
   cargar();
