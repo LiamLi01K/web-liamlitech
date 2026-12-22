@@ -14,6 +14,8 @@ La sección se llena sola con las versiones publicadas en GitHub. No hay que toc
 
 Para que salga su icono, sube un PNG cuadrado a `iconos/` con el nombre de la etiqueta sin la versión: para `mi-app-1.0`, `iconos/mi-app.png`. Sirve también para las versiones siguientes.
 
+El número de descargas suma todas las versiones de la app. Para que no se reinicie, usa siempre la misma etiqueta cambiando solo la versión (`mi-app-1.0`, `mi-app-1.1`) y no borres las releases anteriores ni sus archivos: sus descargas se perderían.
+
 Para quitar una app, borra su release. Las versiones sin archivos no se muestran.
 
 ## Cambiar la página

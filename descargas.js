@@ -39,26 +39,30 @@
     return a;
   };
 
-  // "yuma-downloader-2.0.0" → iconos/yuma-downloader.png. Si no existe, la app sale sin icono.
+  // "yuma-downloader-2.0.0" → "yuma-downloader". Une las versiones de una misma app.
+  const clave = (version) => version.tag_name.replace(/-v?\d[^-]*$/i, "");
+
+  // Se lee de iconos/<clave>.png. Si no existe, la app sale sin icono.
   const icono = (version) => {
     const img = crear("img", "icono");
     img.alt = "";
     img.width = img.height = 96;
     img.onerror = () => img.remove();
-    img.src = `iconos/${encodeURIComponent(version.tag_name.replace(/-v?\d[^-]*$/i, ""))}.png`;
+    img.src = `iconos/${encodeURIComponent(clave(version))}.png`;
     return img;
   };
 
-  // Descargas reales que cuenta GitHub, sumando todos los archivos de la versión.
-  const contador = (version) => {
-    const total = version.assets.reduce((suma, dato) => suma + dato.download_count, 0);
+  // Descargas reales que cuenta GitHub, sumando todas las versiones de la app.
+  const contador = (version, versiones) => {
+    const total = versiones.filter((v) => clave(v) === clave(version))
+      .flatMap((v) => v.assets).reduce((suma, dato) => suma + dato.download_count, 0);
     return total ? [crear("p", "contador", crear("b", "", total.toLocaleString("es")), total === 1 ? " descarga" : " descargas")] : [];
   };
 
-  const app = (version) => {
+  const app = (version, versiones) => {
     const fecha = new Date(version.published_at).toLocaleDateString("es", { day: "numeric", month: "long", year: "numeric" });
     const datos = [version.tag_name, fecha, version.prerelease && "versión de prueba"].filter(Boolean).join(", ");
-    const info = crear("div", "", crear("div", "cabecera", icono(version), ...contador(version)), crear("h3", "", version.name || version.tag_name), crear("p", "datos", datos));
+    const info = crear("div", "", crear("div", "cabecera", icono(version), ...contador(version, versiones)), crear("h3", "", version.name || version.tag_name), crear("p", "datos", datos));
     if (version.body) info.append(crear("p", "texto-app", version.body.trim()));
     const archivos = [...version.assets].sort((a, b) => bits(b) - bits(a));
     return crear("article", "app", info, crear("div", "archivos", ...archivos.map(archivo)));
@@ -69,7 +73,7 @@
       const respuesta = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100`);
       if (!respuesta.ok) throw new Error(`GitHub respondió ${respuesta.status}`);
       const versiones = (await respuesta.json()).filter((v) => !v.draft && v.assets.length);
-      lista.replaceChildren(...versiones.map(app));
+      lista.replaceChildren(...versiones.map((v) => app(v, versiones)));
       lista.hidden = !versiones.length;
       estado.textContent = versiones.length
         ? "Mis aplicaciones y juegos, listos para instalar."
