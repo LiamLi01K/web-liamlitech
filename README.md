@@ -22,4 +22,6 @@ Para quitar una app, borra su release. Las versiones sin archivos no se muestran
 - **Patito:** `pato.js`. El dibujo está hecho con letras: cada letra es un píxel de un color.
 - **Logo:** `logo.svg` y `favicon.svg`
 
+Si cambias un archivo `.css` o `.js`, cambia también el código que va después de `?v=` en `index.html`. Así todos los dispositivos cargan la versión nueva y no la que tenían guardada.
+
 Para verla en tu computadora, abre `index.html` en el navegador.

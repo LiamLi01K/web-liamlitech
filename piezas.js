@@ -150,7 +150,8 @@
     ctx.rotate(giro);
     ctx.fillStyle = color;
     ctx.beginPath();
-    if (r > 0.001) ctx.roundRect(-w / 2, -h / 2, w, h, (min(w, h) / 2) * min(1, r));
+    if (r > 0.001 && ctx.roundRect) ctx.roundRect(-w / 2, -h / 2, w, h, (min(w, h) / 2) * min(1, r));
+    else if (r > 0.5) ctx.ellipse(0, 0, w / 2, h / 2, 0, 0, PI * 2); // navegadores sin roundRect
     else ctx.rect(-w / 2, -h / 2, w, h);
     ctx.fill();
     ctx.restore();
@@ -296,7 +297,7 @@
       texto.style.setProperty("--ver", (suave(limitar((entra - 0.6) / 0.38)) * (ultimo ? 1 : 1 - suave(limitar(sale / 0.38)))).toFixed(3));
     });
     const r = contacto.getBoundingClientRect();
-    const abre = quieto.matches ? 1 : suave(limitar((alto - r.top) / (alto * 0.95)));
+    const abre = quieto.matches ? 1 : suave(limitar((alto - r.top) / (alto * 0.8)));
     const lado = min(ancho, alto) * 0.12;
     campo.style.setProperty("--x", `${((1 - abre) * (ancho - lado)) / 2}px`);
     campo.style.setProperty("--y", `${((1 - abre) * (r.height - lado)) / 2}px`);

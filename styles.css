@@ -42,7 +42,7 @@ a { color: inherit; }
 
 /* Barra */
 .barra {
-  position: fixed; inset: 0 0 auto; z-index: 3;
+  position: fixed; top: 0; right: 0; left: 0; z-index: 3;
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   height: 68px; padding: 0 var(--margen);
   background: var(--noche);
@@ -63,7 +63,7 @@ nav button[aria-pressed="true"] i:last-child { width: 0; }
 
 /* Historia: el lienzo se queda fijo mientras pasan los paneles */
 .historia { position: relative; }
-.escenario { position: absolute; inset: 0; }
+.escenario { position: absolute; top: 0; right: 0; bottom: 0; left: 0; }
 .escenario canvas { position: sticky; top: 0; display: block; width: 100%; height: 100vh; height: 100svh; }
 .panel { position: relative; height: 190vh; height: 190svh; }
 .panel:last-child { height: 130vh; height: 130svh; }
