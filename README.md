@@ -12,6 +12,8 @@ La sección se llena sola con las versiones publicadas en GitHub. No hay que toc
 4. Arrastra el archivo (`.apk`, `.exe`, `.zip`…) a la zona de archivos. Cada uno debe pesar menos de 2 GB. Si el nombre incluye `64bits` o `32bits`, el botón lo indica y el de 64 sale primero.
 5. Pulsa **Publish release**. Al recargar la página, la app aparece con su botón de descarga.
 
+Para que salga su icono, sube un PNG cuadrado a `iconos/` con el nombre de la etiqueta sin la versión: para `mi-app-1.0`, `iconos/mi-app.png`. Sirve también para las versiones siguientes.
+
 Para quitar una app, borra su release. Las versiones sin archivos no se muestran.
 
 ## Cambiar la página
